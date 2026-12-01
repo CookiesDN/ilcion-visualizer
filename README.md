@@ -2,7 +2,7 @@
 
 **Stems · MIDI · chords · video.** A browser-based music visualizer. Drop in your stems (and optionally a MIDI file), and it detects the tempo, key and chords, then draws live, customizable visuals you can arrange, restyle and render to video.
 
-> I made this because I wanted other producers who want to post their own track to have a great visual. Something that looks polished, shows off what is actually in the music, and doesn't require a video editor or a pile of plugins to put together.
+> I made this because I wanted other producers who want to post their own track to have a great visual. Something that looks polished, shows off what is actually in the music, and doesn't require a video editor or a pile of plugins to put together, free of charge :)
 
 Everything runs locally in your browser. Your audio never leaves your device.
 
