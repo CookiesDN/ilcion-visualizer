@@ -1,4 +1,4 @@
-/* Settings panel: form controls, colour swatches, saved palettes, sliders. */
+/* css/settings.css: settings panel */
 
 .set {
   position: fixed;
@@ -129,4 +129,56 @@
   width: 3.8em;
   text-align: right;
   font-weight: 600;
+}
+
+/* corner style picker */
+.crow {
+  display: flex;
+  gap: .5em;
+  margin: .4em 0;
+}
+
+.set .cbtn {
+  flex: 1;
+  margin: 0;
+  background: var(--mt);
+  color: var(--fg);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  letter-spacing: .1em;
+}
+
+.cbtn svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.cbtn i {
+  font-style: normal;
+}
+
+.set .cbtn.on {
+  border-color: var(--pu);
+  background: var(--pn);
+}
+
+.sl.off {
+  opacity: .45;
+  filter: grayscale(1);
+}
+
+.sl input:disabled {
+  accent-color: #777;
+  cursor: not-allowed;
 }

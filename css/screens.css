@@ -1,4 +1,4 @@
-/* Loading screen and main menu. */
+/* css/screens.css: loading screen, main menu */
 
 #ld {
   position: fixed;
@@ -124,20 +124,27 @@
 
 .ht {
   display: inline-block;
-  color: #ff4d7d;
+  width: 1.5em;
+  height: 1.5em;
   margin-left: .5em;
+  vertical-align: middle;
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, .55));
 }
 
 .sup:hover .ht {
-  animation: pl .65s ease-in-out infinite;
+  animation: heart-pulse .8s ease-in-out infinite;
 }
 
-@keyframes pl {
+/* the icon grows and glows at the peak of every pulse */
+@keyframes heart-pulse {
   0%,
   100% {
     transform: scale(1);
+    filter: drop-shadow(0 0 1px rgba(255, 255, 255, .55)) drop-shadow(0 0 0 rgba(255, 77, 125, 0));
   }
   50% {
-    transform: scale(1.5);
+    transform: scale(1.4);
+    filter: drop-shadow(0 0 5px #ff4d7d) drop-shadow(0 0 14px #ff4d7d);
   }
 }
+

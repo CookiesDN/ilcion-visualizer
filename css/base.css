@@ -1,4 +1,4 @@
-/* Design tokens (colour slots are overridden at runtime by the palette), page reset, headings, buttons. */
+/* css/base.css: colour tokens, reset, buttons */
 
 :root {
   --bg: #212121;
@@ -19,15 +19,6 @@ body {
   background: var(--bg);
   color: var(--fg);
   font: 12px var(--ff);
-}
-
-h3 {
-  font-size: .82em;
-  letter-spacing: .22em;
-  margin: 0 0 .7em;
-  color: var(--pu);
-  font-weight: 600;
-  white-space: nowrap;
 }
 
 button {

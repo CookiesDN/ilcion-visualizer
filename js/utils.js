@@ -1,75 +1,40 @@
-/**
- * Small helpers shared by everything: DOM lookup, canvas setup, formatting, file saving.
+/* js/utils.js
+ * DOM, canvas, formatting and file-saving helpers.
  */
 
-// DOM + canvas helpers
-const $ = (id) => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
-const col = () => {
-  const s = getComputedStyle(document.documentElement);
-  ["bg", "pn", "mt", "fg", "pu", "bl"].forEach((k) => C[k] = s.getPropertyValue("--" + k).trim());
-};
+const col=()=>{const s=getComputedStyle(document.documentElement);['bg','pn','mt','fg','pu','bl'].forEach(k=>C[k]=s.getPropertyValue('--'+k).trim())};
 
-const rr = (x, a, b, w, h, r, f) => {
+const cornerK=()=>CORNER.style==='mitered'?0:CORNER.v/.6;
+
+function rpath(x,a,b,w,h,r){
+  r=Math.max(0,Math.min(r*cornerK(),w/2,h/2));
   x.beginPath();
-  x.roundRect(a, b, Math.max(w, 0), Math.max(h, 0), r);
-  x.fillStyle = f;
-  x.fill();
-};
-
-const g = (id) => {
-  const c = $(id), x = c.getContext("2d"), cw = c.clientWidth || 1, ch = c.clientHeight || 1;
-  x.setTransform(1, 0, 0, 1, 0, 0);
-  x.clearRect(0, 0, c.width, c.height);
-  x.setTransform(c.width / cw, 0, 0, c.height / ch, 0, 0);
-  x.globalAlpha = 1;
-  x.textAlign = "left";
-  return [x, cw, ch];
-};
-
-const pos = () => Math.min(buf.duration, Math.max(0, (ac.currentTime - t0) * rate));
-const fm = (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
-const lab = (c) => !c || c[2] < 0 ? "–" : DEG[(c[1] - D.key[0] + 12) % 12] + QS[c[2]];
-const nm = (c) => !c || c[2] < 0 ? "" : NN[c[1]] + QS[c[2]];
-
-const cidx = (p) => {
-  let i = -1;
-  for (let k = 0; k < D.chords.length; k++) if (D.chords[k][0] <= p) i = k;
-  return i;
-};
-
-// Async + misc helpers
-const sleep = () => new Promise((r) => setTimeout(r, 0));
-
-const pear = (a, b) => {
-  const m = (x) => x.reduce((s, v) => s + v, 0) / 12, ma = m(a), mb = m(b);
-  let n = 0, da = 0, db = 0;
-  for (let i = 0; i < 12; i++) {
-    n += (a[i] - ma) * (b[i] - mb);
-    da += (a[i] - ma) ** 2;
-    db += (b[i] - mb) ** 2;
-  }
-  return n / Math.sqrt(da * db || 1);
-};
-
-const dpr = () => rendering ? RW / 1e3 : Math.min(3, Math.max(1, (devicePixelRatio || 1) * Z));
-
-async function saveFile(blob, name) {
-  if (window.claude && claude.use) {
-    try {
-      const d = await claude.use("downloads");
-      if (!d) return "unavailable";
-      await d.save({ filename: name, data: blob });
-      return "saved";
-    } catch (e) {
-      return e && e.code === "declined" ? "declined" : "failed";
-    }
-  }
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = name;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  return "saved";
+  if(CORNER.style==='bevel'&&r>0){x.moveTo(a+r,b);x.lineTo(a+w-r,b);x.lineTo(a+w,b+r);x.lineTo(a+w,b+h-r);x.lineTo(a+w-r,b+h);x.lineTo(a+r,b+h);x.lineTo(a,b+h-r);x.lineTo(a,b+r);x.closePath()}
+  else if(r>0)x.roundRect(a,b,w,h,r);
+  else x.rect(a,b,w,h)
 }
+
+const rr=(x,a,b,w,h,r,f)=>{rpath(x,a,b,Math.max(w,0),Math.max(h,0),r);x.fillStyle=f;x.fill()};
+
+const g=id=>{const c=$(id),x=c.getContext('2d'),cw=c.clientWidth||1,ch=c.clientHeight||1;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.setTransform(c.width/cw,0,0,c.height/ch,0,0);x.globalAlpha=1;x.textAlign='left';return[x,cw,ch]};
+
+const fm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+
+const lab=c=>!c||c[2]<0?'–':DEG[(c[1]-D.key[0]+12)%12]+QS[c[2]],nm=c=>!c||c[2]<0?'':NN[c[1]]+QS[c[2]];
+
+const cidx=p=>{let i=-1;for(let k=0;k<D.chords.length;k++)if(D.chords[k][0]<=p)i=k;return i};
+
+const sleep=()=>new Promise(r=>setTimeout(r,0)),pear=(a,b)=>{const m=x=>x.reduce((s,v)=>s+v,0)/12,ma=m(a),mb=m(b);let n=0,da=0,db=0;for(let i=0;i<12;i++){n+=(a[i]-ma)*(b[i]-mb);da+=(a[i]-ma)**2;db+=(b[i]-mb)**2}return n/Math.sqrt(da*db||1)};
+
+const tag=(x,t)=>{x.fillStyle=C.fg;x.globalAlpha=.5;x.font='10px '+FF;x.fillText(t,10,16);x.globalAlpha=1};
+
+const rgb=hx=>[1,3,5].map(i=>parseInt(hx.slice(i,i+2),16)||0);
+
+/* ---------- saved + imported palettes ---------- */
+const dpr=()=>rendering?RW/1000:Math.min(3,Math.max(1,(devicePixelRatio||1)*Z));
+
+async function saveFile(blob,name){
+ if(window.claude&&claude.use){try{const d=await claude.use('downloads');if(!d)return'unavailable';await d.save({filename:name,data:blob});return'saved'}catch(e){return e&&e.code==='declined'?'declined':'failed'}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();return'saved'}

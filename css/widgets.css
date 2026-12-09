@@ -1,10 +1,26 @@
-/* Panel contents: header bar, meters grid, key/value readouts. */
+/* css/widgets.css: header bar, meters grid, readouts */
+
+#stw {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+h3 {
+  font-size: .82em;
+  letter-spacing: .22em;
+  margin: 0 0 .7em;
+  color: var(--pu);
+  font-weight: 600;
+  white-space: nowrap;
+}
 
 .hd {
   flex-direction: row;
   align-items: center;
   gap: 1.2em;
-  padding: 0 1.2em;
+  padding: 0 max(1.2em, var(--pp, 12px));
 }
 
 .hd h3 {
@@ -62,7 +78,7 @@
 .r3 .cv,
 .m2 {
   background: var(--bg);
-  border-radius: 1em;
+  border-radius: var(--ir, 12px);
 }
 
 .r3 .cv {
@@ -87,4 +103,32 @@
 
 .k span {
   white-space: nowrap;
+}
+
+#w_hd .xx {
+  display: none!important;
+}
+
+.msel {
+  position: absolute;
+  right: 42px;
+  top: 7px;
+  background: var(--mt);
+  color: var(--fg);
+  border: 0;
+  border-radius: 8px;
+  padding: 4px 6px;
+  font: inherit;
+  font-size: 10px;
+  z-index: 2;
+}
+
+#vc {
+  cursor: pointer;
+}
+
+.sq.c-bevel .m2,
+.sq.c-bevel .r3 .cv {
+  border-radius: 0;
+  clip-path: polygon(var(--ir) 0, calc(100% - var(--ir)) 0, 100% var(--ir), 100% calc(100% - var(--ir)), calc(100% - var(--ir)) 100%, var(--ir) 100%, 0 calc(100% - var(--ir)), 0 var(--ir));
 }

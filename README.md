@@ -1,5 +1,7 @@
 # ILCION VISUALIZER
 
+**Version 1.2** · [What's new](#whats-new-in-12)
+
 **Stems · MIDI · chords · video.** A browser-based music visualizer. Drop in your stems (and optionally a MIDI file), and it detects the tempo, key and chords, then draws live, customizable visuals you can arrange, restyle and render to video.
 
 > I made this because I wanted other producers who want to post their own track to have a great visual. Something that looks polished, shows off what is actually in the music, and doesn't require a video editor or a pile of plugins to put together, free of charge :)
@@ -22,6 +24,21 @@ Everything runs locally in your browser. Your audio never leaves your device.
 4. Arrange the visuals, pick your colors and font, then press **MP4** to render the video.
 
 No build step and no install. It is a static page, so it also works on any static host (see [Deploying](#deploying-it-as-a-website)).
+
+---
+
+## What's new in 1.2
+
+### New
+- **Corner style:** choose **Mitered**, **Round** or **Beveled** corners for every module from the *Corners* section in settings, with a size fader. The fader greys out for Mitered, since sharp corners have no size. The style applies to the panels and also to the stem rows, level tiles, chord blocks and meter boxes, is remembered between visits, and carries through to rendered videos.
+- **Custom support icon:** the Support me buttons now use a custom heart icon instead of the ♥ character. Hover over Support me and the icon pulses, glowing pink at the peak of each pulse.
+
+### Changed
+- **Scroll speed up to 10×:** the Notes and Dots sliders now go from 0.25× to 10× (they stopped at 4× before). At 10× the Dots show about three columns at once.
+- **Beveled corners are capped at 45%** to keep the cut corners tidy. Each corner style remembers its own size, so going from Round at 100% to Beveled and back restores the 100%.
+- **Panel titles move clear of the corners:** the title at the top-left of each module shifts away from rounded or beveled corners as they get larger, both in the app and in rendered videos.
+- **Reset all** in settings now also resets the corner style and size.
+- **New files:** `js/corners.js` (corner style) and `assets/heart.png` (the support icon).
 
 ---
 
@@ -59,11 +76,12 @@ No build step and no install. It is a static page, so it also works on any stati
 - **Your page, your layout:** drag modules to move them, drag the corner to resize, remove the ones you don't want, and add more from **+ VISUAL**. Dragging is smooth, with a snap preview.
 - **Aspect ratios:** 16:9, 9:16, 1:1, 4:3 and 3:4, with a morphing animation when you switch. The layout is remembered separately for each ratio.
 - **Zoom and pan like a PDF:** Ctrl/Cmd + scroll or pinch to zoom, scroll or drag to pan, **FIT** to reset.
-- **Scroll speed:** independent sliders for how fast the notes and the dots scroll.
+- **Scroll speed:** independent sliders for how fast the notes and the dots scroll, from 0.25× up to 10×.
 
 ### Look and feel
 - **Fonts:** system fonts, a selection of Google fonts, or upload your own font file.
 - **Color palettes:** six editable colors with presets. Save your own palettes, import them from a file or by pasting hex codes, and export them to share.
+- **Corner style:** Mitered, Round or Beveled corners with a size fader (greyed out for Mitered, capped at 45% for Beveled). Panel titles shift clear of the corners, and the style carries into rendered videos.
 - **Editable title:** double-click the title in the top-left to rename it.
 
 ### Render to video
@@ -103,7 +121,7 @@ No build step and no install. It is a static page, so it also works on any stati
 - Estimated notes from audio are a rough guide and can be off by an octave or pick up stray notes. MIDI is exact.
 - The time signature is read automatically only from MIDI. Otherwise set it by hand.
 - Changing playback speed also changes pitch (like a record), and the notes shown stay at the original pitch.
-- Settings (colors, font, layout, scroll speed, render options) are saved in your browser's local storage.
+- Settings (colors, font, corner style, layout, scroll speed, render options) are saved in your browser's local storage.
 
 ## Deploying it as a website
 
@@ -125,6 +143,8 @@ If this helped your release look better, you can [support me ♥](https://cookie
 
 ```
 index.html            page markup (panels, toolbar, dialogs) + script/stylesheet includes
+assets/
+  heart.png           support icon
 css/
   base.css            colour tokens, reset, buttons
   stage.css           viewport, 1000px stage, panels, edit-mode handles
@@ -144,6 +164,7 @@ js/
   midi.js             MIDI parser + chord analysis
   player.js           playback, keyboard + drag-and-drop
   settings.js         font + colour settings
+  corners.js          corner style (mitered / round / beveled) + size
   palettes.js         saved / imported / exported palettes
   ui.js               loading overlay, toasts, Escape handling
   title.js            editable track title

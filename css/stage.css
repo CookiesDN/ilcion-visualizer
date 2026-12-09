@@ -1,17 +1,10 @@
-/* Viewport, the 1000px logical stage, panels, drag/resize handles and edit mode. */
+/* css/stage.css: viewport, 1000px stage, panels, edit-mode handles */
 
 #vp {
   position: fixed;
   inset: 0;
   overflow: hidden;
   touch-action: none;
-}
-
-#stw {
-  position: absolute;
-  left: 0;
-  top: 0;
-  transform-origin: 0 0;
 }
 
 .sq {
@@ -28,8 +21,8 @@
   border: 3px solid transparent;
   background: var(--pn);
   background-clip: padding-box;
-  border-radius: 1.6em;
-  padding: 1em;
+  border-radius: calc(var(--pr, 19.2px) + 3px);
+  padding: var(--pp, 12px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -90,10 +83,6 @@
   display: block;
 }
 
-#w_hd .xx {
-  display: none!important;
-}
-
 .edit .p {
   outline: 2px dashed var(--pu);
   outline-offset: -4px;
@@ -108,32 +97,14 @@
   pointer-events: none;
 }
 
-.msel {
-  position: absolute;
-  right: 42px;
-  top: 7px;
-  background: var(--mt);
-  color: var(--fg);
-  border: 0;
-  border-radius: 8px;
-  padding: 4px 6px;
-  font: inherit;
-  font-size: 10px;
-  z-index: 2;
-}
-
 .edit .msel {
   pointer-events: none;
-}
-
-#vc {
-  cursor: pointer;
 }
 
 .ghost {
   position: absolute;
   border: 2px dashed var(--pu);
-  border-radius: 19px;
+  border-radius: calc(var(--pr, 19.2px) + 3px);
   background: rgba(122,93,195,.12);
   pointer-events: none;
   z-index: 1;
@@ -147,4 +118,38 @@
 
 .p.snapping {
   transition: left .24s ease,top .24s ease,width .24s ease,height .24s ease;
+}
+
+/* corner style: beveled panels are clipped; edit mode keeps the dashed outline visible */
+.sq.c-bevel .p {
+  border-radius: 0;
+  clip-path: polygon(calc(3px + var(--pr)) 3px, calc(100% - 3px - var(--pr)) 3px, calc(100% - 3px) calc(3px + var(--pr)), calc(100% - 3px) calc(100% - 3px - var(--pr)), calc(100% - 3px - var(--pr)) calc(100% - 3px), calc(3px + var(--pr)) calc(100% - 3px), 3px calc(100% - 3px - var(--pr)), 3px calc(3px + var(--pr)));
+}
+
+.edit .sq.c-bevel .p {
+  clip-path: none;
+}
+
+/* --pp (set by corners.js) pads panels away from rounded / beveled corners;
+   --tx moves every title right by half the module corner radius (optical alignment) */
+.p > h3,
+.p.hd > h3 {
+  margin-left: var(--tx, 0px);
+}
+
+/* module titles also ride up a little (--ty, set by corners.js); the modules below don't move */
+.p > h3 {
+  position: relative;
+  top: calc(var(--ty, 0px) * -1);
+}
+
+.p.hd > h3 {
+  top: 0;
+}
+
+/* panels whose content is plain text / canvas (no rounded module): content shares the title's left edge */
+#w_dt .cv,
+#w_dt .k,
+#w_dg .cv {
+  margin-left: var(--tx, 0px);
 }

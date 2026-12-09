@@ -1,81 +1,17 @@
-/**
- * Shared application state. Every module reads and writes these globals.
+/* js/state.js
+ * Shared global state (loaded track, playback, rendering, colours).
  */
 
-// Audio engine
-let ac;
-let buf;
-let src;
-let t0 = 0;
-let rate = 1;
-let gain;
-let an;
-let anL;
-let anR;
+let D=null;
 
-// Analysis result for the loaded track
-let D = null;
-let ST;
-let WC;
-let PK = new Float32Array(1);
+let rec=null,cancelRec=false,PR=[36,84],RW=1080,RH=1080,rendering=false,PK=new Float32Array(1),HZ=60,rafAvg=0,lastT=0,rc,rcx,rd,midi=null,titleStr='',ft,FF='ui-monospace,Menlo,Consolas,monospace';
 
-// Beat grid / time signature
-let BEATS = 4;
-let DEN = 4;
-let UBL = 0.4;
-let DT = 0.016;
-let BL;
-let BAR;
-let STEP;
-let T0;
-let TB;
+let ac,buf,src,t0=0,rate=1,NS=1,DS=1,BEATS=4,DEN=4,UBL=.4,DT=.016,BASS=0,RUN=false,SMODE=4,CORR=0,HO=null,gain,an,anL,anR,WC,S=1,ST,BL,BAR,STEP,T0,TB,F=new Float32Array(4096).fill(-120),Td=new Float32Array(8192),Tl=new Float32Array(2048),Tr=new Float32Array(2048),lr=.5,lo=0,hi=0;
 
-// Live analyser data (refreshed every frame)
-let F = new Float32Array(4096).fill(-120);
-let Td = new Float32Array(8192);
-let Tl = new Float32Array(2048);
-let Tr = new Float32Array(2048);
-let lr = 0.5;
-let lo = 0;
-let hi = 0;
-let BASS = 0;
-let RUN = false;
-let CORR = 0;
-let SMODE = 4;
+const C={};
 
-// Video render
-let rec = null;
-let cancelRec = false;
-let PR = [36, 84];
-let RW = 1080;
-let RH = 1080;
-let rendering = false;
-let HZ = 60;
-let rafAvg = 0;
-let lastT = 0;
-let rc;
-let rcx;
-let rd;
+let AR0='1:1',LAY={},ZI=10,zm=1,px=0,py=0,Z=1,zt,fz,VIS={};
 
-// Misc
-let midi = null;
-let titleStr = "";
-let ft;
-let FF = "ui-monospace,Menlo,Consolas,monospace";
-let NS = 1;
-let DS = 1;
-let S = 1;
-let HO = null;
-const C = {};
+let lastVid=null;
 
-// Stage layout + viewport
-let AR0 = "1:1";
-let LAY = {};
-let ZI = 10;
-let zm = 1;
-let px = 0;
-let py = 0;
-let Z = 1;
-let zt;
-let fz;
-let VIS = {};
+let CORNER={style:'round',v:.6};
