@@ -11,6 +11,6 @@ function dCs(p){const[x,w,h]=g('cs'),ci=cidx(p),n=7,gp=10,bw=(w-gp*(n-1))/n,by=h
 function dBk(p){const[x,w,h]=g('bk'),it=[['BPM',(D.bpm*rate).toFixed(1)],['KEY',NN[D.key[0]]+(D.key[1]?'m':'')],['BAR',Math.max(1,Math.floor((p-T0)/BAR)+1)+' / '+TB],['TIME',fm(p/rate)]],cols=w>h*1.6?4:2,rows=Math.ceil(4/cols),cw=w/cols,rh=h/rows;x.textAlign='center';
  it.forEach(([l,v],i)=>{const cx=(i%cols+.5)*cw,cy=(Math.floor(i/cols)+.5)*rh;x.fillStyle=C.fg;x.globalAlpha=.5;x.font='10px '+FF;x.fillText(l,cx,cy-rh*.22);x.globalAlpha=1;x.font='600 '+Math.min(cw*.2,rh*.4,34)+'px '+FF;x.fillText(v,cx,cy+rh*.14)});x.textAlign='left'}
 
-$('wf').onclick=e=>{if(!buf)return;const r=e.target.getBoundingClientRect();start((e.clientX-r.left)/r.width*buf.duration);ac.resume()};
+$('wf').onclick=e=>{if(!buf)return;const r=e.target.getBoundingClientRect();start((e.clientX-r.left)/r.width*buf.duration);resumeAudio()};
 
 function emptyDraw(){Object.keys(HINT).forEach(id=>{const c=$(id);if(!c||!c.offsetParent)return;const[x,w,h]=g(id);x.fillStyle=C.fg;x.globalAlpha=.35;x.font='11px '+FF;x.textAlign='center';x.fillText(HINT[id],w/2,h/2);x.globalAlpha=1;x.textAlign='left'})}

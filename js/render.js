@@ -48,11 +48,12 @@ async function render(o){
  rec=new MediaRecorder(ms,{mimeType:mt,videoBitsPerSecond:bitrate(o),audioBitsPerSecond:192e3});
  rec.ondataavailable=e=>e.data.size&&parts.push(e.data);
  rec.onstop=async()=>{const ext=mt.includes('mp4')?'mp4':'webm',cancelled=cancelRec,blob=cancelled?null:new Blob(parts,{type:mt.split(';')[0]}),name=((titleStr||'visualizer').toLowerCase().replace(/[^a-z0-9]+/g,'_')||'visualizer')+'.'+ext;parts.length=0;
-  rendering=false;document.body.classList.remove('rendering');rec=null;$('rn').textContent='MP4';ac.suspend();fit();$('ov').hidden=true;
+  rendering=false;document.body.classList.remove('rendering');rec=null;$('rn').textContent='MP4';pauseAudio();fit();$('ov').hidden=true;
   if(cancelled){flash('RENDER CANCELLED · NOTHING SAVED');return}
+  sfx('finish');
   lastVid={blob,name};const r=await saveFile(blob,name);
   if(r==='saved'){lastVid=null;flash(ext==='mp4'?'SAVED AS MP4':'SAVED AS WEBM · THIS BROWSER CANNOT WRITE MP4')}else{$('ovt').textContent='VIDEO READY · NOT SAVED YET';$('ovs').textContent='SAVE VIDEO';$('ovc').textContent='DISMISS';$('ov').hidden=false}};
- start(0);await ac.resume();rec.start(500);$('rn').textContent='STOP';$('ov').hidden=false}
+ start(0);await resumeAudio();rec.start(500);$('rn').textContent='STOP';$('ov').hidden=false}
 
 $('rn').onclick=openRender;
 

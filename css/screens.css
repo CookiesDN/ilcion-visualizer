@@ -132,19 +132,44 @@
 }
 
 .sup:hover .ht {
-  animation: heart-pulse .8s ease-in-out infinite;
+  animation: heart-pulse 1.5s linear infinite;
 }
 
-/* the icon grows and glows at the peak of every pulse */
+/* heartbeat: a quick "lub-dub" (two sharp pulses within ~0.4s) followed by a 1s rest; loop = 1.5s */
 @keyframes heart-pulse {
   0%,
   100% {
     transform: scale(1);
     filter: drop-shadow(0 0 1px rgba(255, 255, 255, .55)) drop-shadow(0 0 0 rgba(255, 77, 125, 0));
+    animation-timing-function: ease-out;
   }
-  50% {
-    transform: scale(1.4);
+
+  4% {
+    transform: scale(1.35);
     filter: drop-shadow(0 0 5px #ff4d7d) drop-shadow(0 0 14px #ff4d7d);
+    animation-timing-function: ease-out;
+  }
+
+  13% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 1px rgba(255, 255, 255, .55)) drop-shadow(0 0 0 rgba(255, 77, 125, 0));
+    animation-timing-function: ease-out;
+  }
+
+  17% {
+    transform: scale(1.28);
+    filter: drop-shadow(0 0 5px #ff4d7d) drop-shadow(0 0 12px #ff4d7d);
+    animation-timing-function: ease-out;
+  }
+
+  28% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 1px rgba(255, 255, 255, .55)) drop-shadow(0 0 0 rgba(255, 77, 125, 0));
   }
 }
 
+
+/* while the track plays the heart follows the metronome instead of the hover animation */
+body.beat .sup:hover .ht {
+  animation: none;
+}

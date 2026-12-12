@@ -16,14 +16,14 @@ function drawPals(){$('mp').innerHTML=pals.length?pals.map((p,i)=>`<div class="p
 
 $('ps').onclick=()=>{const n=clean($('pnm').value.trim())||'PALETTE '+(pals.length+1);pals.push({n,c:cfg.c.slice()});savePals();drawPals();$('pnm').value='';flash('PALETTE SAVED · '+n.toUpperCase())};
 
-$('mp').onclick=e=>{const u=e.target.dataset.u,x=e.target.dataset.x;if(u!=null&&pals[u]){cfg.c=pals[u].c.slice();paint();save()}else if(x!=null){pals.splice(+x,1);savePals();drawPals()}};
+$('mp').onclick=e=>{const u=e.target.dataset.u,x=e.target.dataset.x;if(u!=null&&pals[u]){setPal(pals[u].c)}else if(x!=null){pals.splice(+x,1);savePals();drawPals()}};
 
 $('pi').onclick=()=>$('pf').click();
 
 $('pf').onchange=async e=>{let n=0,last;for(const f of e.target.files)parsePal(await f.text(),f.name.replace(/\.[^.]+$/,'')).forEach(p=>{pals.push(p);last=p;n++});
- if(n){savePals();drawPals();cfg.c=last.c.slice();paint();save();flash(`IMPORTED ${n} PALETTE${n>1?'S':''}`)}else flash('NO 6-COLOR PALETTE FOUND');e.target.value=''};
+ if(n){savePals();drawPals();setPal(last.c);flash(`IMPORTED ${n} PALETTE${n>1?'S':''}`)}else flash('NO 6-COLOR PALETTE FOUND');e.target.value=''};
 
-$('pt').onchange=()=>{const r=parsePal($('pt').value,'PASTED');if(r.length){cfg.c=r[0].c.slice();paint();save();flash('PALETTE APPLIED · SAVE IT TO KEEP')}else flash('NEED 6 HEX COLORS');$('pt').value=''};
+$('pt').onchange=()=>{const r=parsePal($('pt').value,'PASTED');if(r.length){setPal(r[0].c);flash('PALETTE APPLIED · SAVE IT TO KEEP')}else flash('NEED 6 HEX COLORS');$('pt').value=''};
 
 $('pe').onclick=async()=>{const r=await saveFile(new Blob([JSON.stringify({name:'palette',colors:cfg.c},null,1)],{type:'application/json'}),'palette.json');flash(r==='saved'?'PALETTE EXPORTED':r==='declined'?'EXPORT CANCELLED':'COULD NOT SAVE THE FILE HERE')};
 

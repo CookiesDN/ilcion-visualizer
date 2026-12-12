@@ -2,9 +2,9 @@
  * Circle of fifths with silent metronome.
  */
 
-function dMn(p){const[x,w,h]=g('mn'),cx=w/2,cy=h/2,R=Math.min(w,h)/2-64,ph=(p-T0)/BAR,f=((ph%1)+1)%1,bt=Math.floor(f*BEATS),ff=f*BEATS-bt,A=-Math.PI/2,ci=cidx(p),ch=D.chords[ci],tn=D.key[0],nr=R*.12,N=D.notes||[],bs=T0+Math.floor(ph)*BAR;
+function dMn(p){const[x,w0,h0]=g('mn'),S=Math.min(1,Math.min(w0,h0)/260),w=w0/S,h=h0/S,cx=w/2,cy=h/2,R=Math.min(w,h)/2-64,ph=(p-T0)/BAR,f=((ph%1)+1)%1,bt=Math.floor(f*BEATS),ff=f*BEATS-bt,A=-Math.PI/2,ci=cidx(p),ch=D.chords[ci],tn=D.key[0],nr=R*.12,N=D.notes||[],bs=T0+Math.floor(ph)*BAR;
  const cp=ch&&ch[2]>=0?TI[ch[2]].map(v=>(ch[1]+v)%12):[],ri=pc=>(7*((pc-tn+12)%12))%12,at=(i,r)=>[cx+r*Math.cos(A+i*Math.PI/6),cy+r*Math.sin(A+i*Math.PI/6)];
- const on=new Map(),off=new Map(),use=new Float64Array(12);
+ const on=new Map(),off=new Map(),use=new Float64Array(12);if(S<1){x.save();x.scale(S,S)}
  for(const n of N){if(n[0]>p)break;if(n[1]>bs)use[n[2]%12]+=(Math.min(n[1],p)-Math.max(n[0],bs))/BL;if(p<n[1])on.set(n[2],n);else if(p-n[1]<.5)off.set(n[2],n)}
  x.lineCap='round';x.strokeStyle=C.mt;x.lineWidth=1.5;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();
  x.strokeStyle=C.pu;x.lineWidth=4;x.beginPath();x.arc(cx,cy,R+18,A,A+Math.max(.001,f)*2*Math.PI);x.stroke();
@@ -22,4 +22,4 @@ function dMn(p){const[x,w,h]=g('mn'),cx=w/2,cy=h/2,R=Math.min(w,h)/2-64,ph=(p-T0
  const rp=pt=>R*(.42+.4*Math.max(0,Math.min(1,(pt-PR[0])/(PR[1]-PR[0]))));
  off.forEach((n,pt)=>{if(on.has(pt))return;const[X,Y]=at(ri(pt%12),rp(pt));x.globalAlpha=.6*(1-(p-n[1])/.5);x.fillStyle=C.bl;x.beginPath();x.arc(X,Y,3,0,7);x.fill()});
  x.globalAlpha=1;x.font='600 9px '+FF;on.forEach((n,pt)=>{const[X,Y]=at(ri(pt%12),rp(pt));x.fillStyle=C.bl;x.strokeStyle=C.fg;x.lineWidth=1.5;x.beginPath();x.arc(X,Y,5,0,7);x.fill();x.stroke();x.fillStyle=C.fg;x.fillText(NN[pt%12]+(Math.floor(pt/12)-1),X,Y-9)});
- x.fillStyle=C.fg;x.font='600 '+R*.3+'px '+FF;x.fillText(lab(ch),cx,cy+R*.1);x.font=R*.1+'px '+FF;x.globalAlpha=.6;x.fillText(nm(ch),cx,cy-R*.18);x.fillText('BAR '+Math.max(1,Math.floor(ph)+1)+' OF '+TB+' · '+BEATS+'/'+DEN,cx,cy+R*.3);x.globalAlpha=1;x.textAlign='left'}
+ x.fillStyle=C.fg;x.font='600 '+R*.3+'px '+FF;x.fillText(lab(ch),cx,cy+R*.1);x.font=R*.1+'px '+FF;x.globalAlpha=.6;x.fillText(nm(ch),cx,cy-R*.18);x.fillText('BAR '+Math.max(1,Math.floor(ph)+1)+' OF '+TB+' · '+BEATS+'/'+DEN,cx,cy+R*.3);x.globalAlpha=1;x.textAlign='left';if(S<1)x.restore()}

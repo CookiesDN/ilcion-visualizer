@@ -182,3 +182,14 @@
   accent-color: #777;
   cursor: not-allowed;
 }
+
+/* title bar doubles as the drag handle */
+.set .sh {
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.set.dragging .sh {
+  cursor: grabbing;
+}
