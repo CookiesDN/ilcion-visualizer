@@ -1,0 +1,155 @@
+/* css/stage.css: viewport, 1000px stage, panels, edit-mode handles */
+
+#vp {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.sq {
+  position: relative;
+  width: 1000px;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--mt);
+  font-size: 12px;
+}
+
+.p {
+  position: absolute;
+  box-sizing: border-box;
+  border: 3px solid transparent;
+  background: var(--pn);
+  background-clip: padding-box;
+  border-radius: calc(var(--pr, 19.2px) + 3px);
+  padding: var(--pp, 12px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+}
+
+.p.off {
+  display: none;
+}
+
+.cv {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+.cv canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.rz,
+.xx {
+  display: none;
+  position: absolute;
+}
+
+.rz {
+  right: 7px;
+  bottom: 7px;
+  width: 16px;
+  height: 16px;
+  border-right: 3px solid var(--pu);
+  border-bottom: 3px solid var(--pu);
+  border-radius: 0 0 6px 0;
+  cursor: nwse-resize;
+}
+
+.xx {
+  right: 10px;
+  top: 8px;
+  width: 22px;
+  height: 22px;
+  line-height: 22px;
+  text-align: center;
+  background: var(--mt);
+  border-radius: 50%;
+  cursor: pointer;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.edit .rz,
+.edit .xx {
+  display: block;
+}
+
+.edit .p {
+  outline: 2px dashed var(--pu);
+  outline-offset: -4px;
+  cursor: move;
+}
+
+.edit .p canvas {
+  pointer-events: none;
+}
+
+.edit .hd h3 {
+  pointer-events: none;
+}
+
+.edit .msel {
+  pointer-events: none;
+}
+
+.ghost {
+  position: absolute;
+  border: 2px dashed var(--pu);
+  border-radius: calc(var(--pr, 19.2px) + 3px);
+  background: rgba(122,93,195,.12);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.p.drag {
+  box-shadow: 0 14px 44px rgba(0,0,0,.5);
+  opacity: .95;
+  z-index: 999!important;
+}
+
+.p.snapping {
+  transition: left .24s ease,top .24s ease,width .24s ease,height .24s ease;
+}
+
+/* corner style: beveled panels are clipped; edit mode keeps the dashed outline visible */
+.sq.c-bevel .p {
+  border-radius: 0;
+  clip-path: polygon(calc(3px + var(--pr)) 3px, calc(100% - 3px - var(--pr)) 3px, calc(100% - 3px) calc(3px + var(--pr)), calc(100% - 3px) calc(100% - 3px - var(--pr)), calc(100% - 3px - var(--pr)) calc(100% - 3px), calc(3px + var(--pr)) calc(100% - 3px), 3px calc(100% - 3px - var(--pr)), 3px calc(3px + var(--pr)));
+}
+
+.edit .sq.c-bevel .p {
+  clip-path: none;
+}
+
+/* --pp (set by corners.js) pads panels away from rounded / beveled corners;
+   --tx moves every title right by half the module corner radius (optical alignment) */
+.p > h3,
+.p.hd > h3 {
+  margin-left: var(--tx, 0px);
+}
+
+/* module titles also ride up a little (--ty, set by corners.js); the modules below don't move */
+.p > h3 {
+  position: relative;
+  top: calc(var(--ty, 0px) * -1);
+}
+
+.p.hd > h3 {
+  top: 0;
+}
+
+/* panels whose content is plain text / canvas (no rounded module): content shares the title's left edge */
+#w_dt .cv,
+#w_dt .k,
+#w_dg .cv {
+  margin-left: var(--tx, 0px);
+}

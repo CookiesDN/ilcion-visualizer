@@ -1,0 +1,134 @@
+/* css/widgets.css: header bar, meters grid, readouts */
+
+#stw {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+h3 {
+  font-size: .82em;
+  letter-spacing: .22em;
+  margin: 0 0 .7em;
+  color: var(--pu);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hd {
+  flex-direction: row;
+  align-items: center;
+  gap: 1.2em;
+  padding: 0 max(1.2em, var(--pp, 12px));
+}
+
+.hd h3 {
+  margin: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: text;
+  outline: none;
+}
+
+.hd h3[contenteditable=true] {
+  background: var(--mt);
+  padding: .4em .7em;
+  border-radius: .7em;
+  text-overflow: clip;
+  color: var(--fg);
+}
+
+.hd b {
+  font-size: 1.65em;
+  font-weight: 600;
+  margin-left: .3em;
+}
+
+.hd small {
+  font-size: .8em;
+  letter-spacing: .16em;
+  color: #8a8a8a;
+}
+
+.hd i,
+.k i {
+  font-style: normal;
+}
+
+.hd button {
+  padding: .6em .95em;
+  font-size: .8em;
+  letter-spacing: .1em;
+}
+
+.m2 {
+  flex: 1.1;
+}
+
+.r3 {
+  flex: 1.5;
+  display: flex;
+  gap: .6em;
+  min-height: 0;
+  margin-top: .6em;
+}
+
+.r3 .cv,
+.m2 {
+  background: var(--bg);
+  border-radius: var(--ir, 12px);
+}
+
+.r3 .cv {
+  flex: 1;
+}
+
+.k {
+  display: flex;
+  gap: 1.4em;
+  margin-top: .5em;
+  font-size: .8em;
+  letter-spacing: .14em;
+  color: #8a8a8a;
+}
+
+.k b {
+  color: var(--fg);
+  font-size: 1.25em;
+  margin-left: .4em;
+  letter-spacing: 0;
+}
+
+.k span {
+  white-space: nowrap;
+}
+
+#w_hd .xx {
+  display: none!important;
+}
+
+.msel {
+  position: absolute;
+  right: 42px;
+  top: 7px;
+  background: var(--mt);
+  color: var(--fg);
+  border: 0;
+  border-radius: 8px;
+  padding: 4px 6px;
+  font: inherit;
+  font-size: 10px;
+  z-index: 2;
+}
+
+#vc {
+  cursor: pointer;
+}
+
+.sq.c-bevel .m2,
+.sq.c-bevel .r3 .cv {
+  border-radius: 0;
+  clip-path: polygon(var(--ir) 0, calc(100% - var(--ir)) 0, 100% var(--ir), 100% calc(100% - var(--ir)), calc(100% - var(--ir)) 100%, var(--ir) 100%, 0 calc(100% - var(--ir)), 0 var(--ir));
+}
