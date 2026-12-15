@@ -36,6 +36,7 @@ No build step and no install. It is a static page, so it also works on any stati
 - **Draggable settings window:** drag the settings window by its title bar. It eases toward the pointer, stays on screen, and the close button still works.
 
 ### Changed
+- **My name is MOD, VIMOD** a changed in names since there will be a new visualizer, making VIMOD a part of a library
 - **Modules follow you across aspect ratios:** a module you add (such as the bass-reactive visual) now appears in every aspect ratio, not just the one you added it in. It goes into free space if there is any, otherwise a band opens at the bottom and the other modules are compressed to make room, so nothing overlaps. Removing a module only removes it from the ratio you are in. **Reset layout** now restores the default arrangement for that ratio with your added modules fitted back in. Layouts saved by an earlier version are repaired automatically.
 - **A heart revitalized:** Replaced the heart with a red one for visibility
 - **Corners are better aligned:** panels get a little extra padding as the corners grow, so the modules shrink slightly instead of the titles sliding over them. Panel titles line up with the visible start of the rounded modules below them, and the Dots and Notes content lines up with their titles. In Meters the loudness bars sit inside the rounded module and start on the title's left edge, getting a little thinner as the corners grow.
