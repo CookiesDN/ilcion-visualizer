@@ -14,7 +14,7 @@ const PRE={Original:['#212121','#171717','#313131','#eeeeee','#7a5dc3','#1b00ff'
 
 const KEYS=['bg','pn','mt','fg','pu','bl'];
 
-const FONTS=[['System mono','ui-monospace,Menlo,Consolas,monospace'],['System sans','system-ui,Arial,sans-serif'],['System serif','Georgia,serif'],['JetBrains Mono','"JetBrains Mono",monospace','JetBrains+Mono'],['Space Mono','"Space Mono",monospace','Space+Mono'],['IBM Plex Mono','"IBM Plex Mono",monospace','IBM+Plex+Mono'],['Inter','Inter,sans-serif','Inter'],['Space Grotesk','"Space Grotesk",sans-serif','Space+Grotesk'],['Orbitron','Orbitron,sans-serif','Orbitron'],['Rajdhani','Rajdhani,sans-serif','Rajdhani'],['Playfair Display','"Playfair Display",serif','Playfair+Display']];
+const FONTS=[['Neue Haas Grotesk','NHG,"Helvetica Neue",Helvetica,Arial,sans-serif'],['System mono','ui-monospace,Menlo,Consolas,monospace'],['System sans','system-ui,Arial,sans-serif'],['System serif','Georgia,serif'],['JetBrains Mono','"JetBrains Mono",monospace','JetBrains+Mono'],['Space Mono','"Space Mono",monospace','Space+Mono'],['IBM Plex Mono','"IBM Plex Mono",monospace','IBM+Plex+Mono'],['Inter','Inter,sans-serif','Inter'],['Space Grotesk','"Space Grotesk",sans-serif','Space+Grotesk'],['Orbitron','Orbitron,sans-serif','Orbitron'],['Rajdhani','Rajdhani,sans-serif','Rajdhani'],['Playfair Display','"Playfair Display",serif','Playfair+Display']];
 
 /*MIDI*/
 const KMJ=[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88],KMN=[6.33,2.68,3.52,5.38,2.6,3.53,2.54,4.75,3.98,2.69,3.34,3.17];

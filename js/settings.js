@@ -4,7 +4,7 @@
 
 let cfg={f:0,c:PRE.Original.slice(),uf:null};
 
-const save=()=>{try{localStorage.setItem('viz',JSON.stringify({f:cfg.f,c:cfg.c}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('viz',JSON.stringify({f:cfg.f,c:cfg.c,fv:1}))}catch(e){}};
 
 function paint(){KEYS.forEach((k,i)=>document.documentElement.style.setProperty('--'+k,cfg.c[i]));$('cl').querySelectorAll('input').forEach((el,i)=>el.value=cfg.c[i])}
 
@@ -22,7 +22,7 @@ const h2r=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),r2h=a=>'#'+a.map(v=>Mat
 let palRaf=0;
 function setPal(to,ms){
  cancelAnimationFrame(palRaf);to=to.slice();ms=ms??(matchMedia('(prefers-reduced-motion: reduce)').matches?0:550);
- try{localStorage.setItem('viz',JSON.stringify({f:cfg.f,c:to}))}catch(e){}
+ try{localStorage.setItem('viz',JSON.stringify({f:cfg.f,c:to,fv:1}))}catch(e){}
  if(!ms){cfg.c=to;paint();return}
  const from=cfg.c.map(h2r),tgt=to.map(h2r),t0=performance.now();
  const step=now=>{const u=Math.min(1,(now-t0)/ms),k=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
@@ -45,7 +45,7 @@ $('gr').onclick=()=>$('set').hidden=!$('set').hidden;
 
 $('scl').onclick=()=>$('set').hidden=true;
 
-try{const s=JSON.parse(localStorage.getItem('viz')||'null');if(s){cfg.f=s.f||0;cfg.c=s.c||cfg.c}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('viz')||'null');if(s){cfg.f=s.fv?(s.f||0):(s.f?s.f+1:0);cfg.c=s.c||cfg.c}}catch(e){}
 
 $('fs').value=cfg.f;
 

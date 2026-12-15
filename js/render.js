@@ -47,7 +47,7 @@ async function render(o){
  const ms=new MediaStream([...rc.captureStream(o.fps).getVideoTracks(),...rd.stream.getAudioTracks()]),parts=[];
  rec=new MediaRecorder(ms,{mimeType:mt,videoBitsPerSecond:bitrate(o),audioBitsPerSecond:192e3});
  rec.ondataavailable=e=>e.data.size&&parts.push(e.data);
- rec.onstop=async()=>{const ext=mt.includes('mp4')?'mp4':'webm',cancelled=cancelRec,blob=cancelled?null:new Blob(parts,{type:mt.split(';')[0]}),name=((titleStr||'visualizer').toLowerCase().replace(/[^a-z0-9]+/g,'_')||'visualizer')+'.'+ext;parts.length=0;
+ rec.onstop=async()=>{const ext=mt.includes('mp4')?'mp4':'webm',cancelled=cancelRec,blob=cancelled?null:new Blob(parts,{type:mt.split(';')[0]}),name=((titleStr||'vimod').toLowerCase().replace(/[^a-z0-9]+/g,'_')||'vimod')+'.'+ext;parts.length=0;
   rendering=false;document.body.classList.remove('rendering');rec=null;$('rn').textContent='MP4';pauseAudio();fit();$('ov').hidden=true;
   if(cancelled){flash('RENDER CANCELLED · NOTHING SAVED');return}
   sfx('finish');

@@ -23,7 +23,7 @@
 .lc h3 {
   margin: 0;
   font-size: 13px;
-  letter-spacing: .3em;
+  letter-spacing: .12em;
 }
 
 .lb {
@@ -87,7 +87,7 @@
 .mc h1 {
   margin: 0 0 4px;
   font-size: clamp(18px,4.4vw,34px);
-  letter-spacing: .26em;
+  letter-spacing: .1em;
   font-weight: 700;
 }
 

@@ -1,4 +1,4 @@
-# ILCION VISUALIZER
+# VIMOD
 
 **Version 1.2.1** · [What's new](#whats-new-in-121)
 

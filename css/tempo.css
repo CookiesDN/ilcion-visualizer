@@ -101,3 +101,6 @@ p.tn {
 .tpr[hidden] {
   display: none;
 }
+
+/* FONT setting applies to the stage (the visualization) only; the interface stays on --ui */
+.sq { font-family: var(--ff); }

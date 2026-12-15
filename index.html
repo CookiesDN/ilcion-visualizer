@@ -3,7 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ILCION VISUALIZER</title>
+    <title>VIMOD</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="css/fonts.css">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/stage.css">
     <link rel="stylesheet" href="css/widgets.css">
@@ -16,7 +20,7 @@
   <body>
     <div id="ld">
       <div class="lc">
-        <h3>ILCION VISUALIZER</h3>
+        <h3>VIMOD</h3>
         <div class="lb"><i id="lf"></i></div>
         <div id="lt">LOADING ASSETS…</div>
       </div>
@@ -24,10 +28,11 @@
     </div>
     <div id="mm" class="off">
       <div class="mc">
-        <h1>ILCION VISUALIZER</h1>
+        <h1>VIMOD</h1>
         <p>STEMS · MIDI · CHORDS · VIDEO</p>
         <button class="mb pr" id="mbp">PLAY</button>
         <button class="mb" id="mbs">SETTINGS</button>
+        <a class="mb sup" href="../">‹ LIBRARY</a>
         <a class="mb sup" href="https://cookiesdn.mystrikingly.com/" target="_blank" rel="noopener noreferrer">
           SUPPORT ME
           <img class="ht" src="assets/heart.png" alt="">
@@ -368,5 +373,6 @@
     <script src="js/frame.js"></script>
     <script src="js/render.js"></script>
     <script src="js/main.js"></script>
-  </body>
+  <script>if(location.protocol==='file:')document.querySelectorAll('a[href="../"]').forEach(function(a){a.href='../index.html'});</script>
+</body>
 </html>
